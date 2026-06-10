@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Joshis ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    font-family:Arial, sans-serif;
+    background:linear-gradient(-45deg,#ff4d6d,#ff8fab,#ff758f,#ffb3c6);
+    background-size:400% 400%;
+    animation:fondo 10s ease infinite;
+}
+
+@keyframes fondo{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.card{
+    width:90%;
+    max-width:550px;
+    background:rgba(255,255,255,0.95);
+    padding:35px;
+    border-radius:25px;
+    text-align:center;
+    box-shadow:0 0 30px rgba(0,0,0,0.2);
+    position:relative;
+    z-index:10;
+}
+
+h1{
+    color:#ff3366;
+    margin-bottom:15px;
+}
+
+p{
+    color:#444;
+    line-height:1.8;
+    font-size:18px;
+}
+
+button{
+    margin-top:20px;
+    padding:12px 25px;
+    border:none;
+    border-radius:30px;
+    background:#ff3366;
+    color:white;
+    cursor:pointer;
+    font-size:16px;
+}
+
+#sorpresa{
+    display:none;
+    margin-top:20px;
+    color:#ff3366;
+    font-size:22px;
+    font-weight:bold;
+}
+
+.corazon{
+    position:absolute;
+    color:white;
+    font-size:25px;
+    animation:subir linear infinite;
+    opacity:0.8;
+}
+
+@keyframes subir{
+    from{
+        transform:translateY(100vh);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-120px);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>❤️ Feliz 5 Meses ❤️</h1>
+
+    <p>
+        Joshis, eres mi amor. ❤️<br><br>
+
+        Hoy celebramos 5 meses desde aquel hermoso
+        10 de enero. Gracias por cada sonrisa,
+        cada momento y cada recuerdo que hemos creado juntos. ✨<br><br>
+
+        Eres muy importante para mí.
+        Amarte no es algo de ahora,
+        es para siempre. 💖<br><br>
+
+        Feliz aniversario, mi amor.
+    </p>
+
+    <button onclick="mostrarMensaje()">
+        Abrir mi corazón 💌
+    </button>
+
+    <div id="sorpresa">
+        ❤️ Te amo hoy, mañana y siempre, Joshis ❤️
+    </div>
+</div>
+
+<script>
+function mostrarMensaje(){
+    document.getElementById("sorpresa").style.display="block";
+}
+
+for(let i=0;i<100;i++){
+    let corazon = document.createElement("div");
+    corazon.innerHTML = "❤️";
+    corazon.className = "corazon";
+
+    corazon.style.left = Math.random()*100 + "vw";
+    corazon.style.fontSize = (15 + Math.random()*40) + "px";
+    corazon.style.animationDuration = (4 + Math.random()*8) + "s";
+    corazon.style.animationDelay = Math.random()*5 + "s";
+
+    document.body.appendChild(corazon);
+}
+</script>
+
+</body>
+</html>
